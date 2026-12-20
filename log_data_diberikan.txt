@@ -1,0 +1,33 @@
+[data_diberikan] n = 30, variabel valid, tanpa missing value
+
+                               SHA-256     BLAKE2b         MD5
+n                                   30          30          30
+Mean                           219.512     132.713     164.289
+Median                          220.61      131.07      163.53
+SD                             9.12515    5.715456    4.312462
+Varians                      83.268361   32.666436   18.597327
+Min                             195.83      124.49      154.56
+Q1                             213.505      128.01    161.7375
+Q3                            225.7675     137.195     167.685
+Max                              235.0      143.44      171.73
+IQR                            12.2625       9.185      5.9475
+Skewness                     -0.655785    0.443322   -0.164363
+CI95_bawah                  216.104613  130.578814    162.6787
+CI95_atas                   222.919387  134.847186    165.8993
+Outlier (1,5xIQR)                    -           -           -
+Throughput MB/s (100/mean)   455.55596  753.505685  608.683479
+Shapiro-Wilk p                0.414891    0.032991     0.48947 
+
+Shapiro-Wilk selisih (BLAKE2b - SHA256): p = 0.4824  -> normal
+Levene (SHA256 vs BLAKE2b)              : p = 0.0897  -> homogen
+
+UJI UTAMA  (satu arah kiri, alpha = 0,05)
+  Paired t-test : t(29) = -42.350, t-kritis = -1.699, p = 6.225e-28
+  Wilcoxon (robustness): W = 0.0, p = 9.313e-10
+  Welch (sensitivitas) : t = -44.154, p = 2.946e-41
+  Selisih rerata (B - S): -86.80 ms, 95% CI [-90.99, -82.61]
+  Cohen's d_z = -7.73 | d (pooled SD) = -11.40
+  Hemat waktu = 39.5% | speedup = 1.65x
+  KEPUTUSAN: TOLAK H0
+
+Tersimpan di hasil: statistik_deskriptif_data_diberikan.csv, grafik_data_diberikan.png

@@ -1,0 +1,33 @@
+[mandiri_v1] n = 30, variabel valid, tanpa missing value
+
+                                        SHA-256              BLAKE2b                  MD5
+n                                            30                   30                   30
+Mean                                   96.85266             228.6472           227.666433
+Median                                 92.38855             211.0409             223.1836
+SD                                    17.489203            45.224416            29.017532
+Varians                              305.872224          2045.247767           842.017144
+Min                                     83.9365             186.4728             197.9151
+Q1                                     87.86085           200.861125             210.1053
+Q3                                    97.942075              245.749           232.789725
+Max                                     175.801             361.8677             327.8932
+IQR                                   10.081225            44.887875            22.684425
+Skewness                               3.428079             1.646654             2.073139
+CI95_bawah                            90.322084           211.760126           216.831109
+CI95_atas                            103.383236           245.534274           238.501758
+Outlier (1,5xIQR)           117.5, 175.8, 113.3  337.1, 316.1, 361.9  275.9, 299.6, 327.9
+Throughput MB/s (100/mean)          1032.496165           437.355017           439.239103
+Shapiro-Wilk p                              0.0             0.000044             0.000032 
+
+Shapiro-Wilk selisih (BLAKE2b - SHA256): p = 0.0000  -> TIDAK normal
+Levene (SHA256 vs BLAKE2b)              : p = 0.0081  -> TIDAK homogen
+
+UJI UTAMA  (satu arah kiri, alpha = 0,05)
+  Paired t-test : t(29) = 16.935, t-kritis = -1.699, p = 1.000e+00
+  Wilcoxon (robustness): W = 465.0, p = 1.000e+00
+  Welch (sensitivitas) : t = 14.887, p = 1.000e+00
+  Selisih rerata (B - S): 131.79 ms, 95% CI [115.88, 147.71]
+  Cohen's d_z = 3.09 | d (pooled SD) = 3.84
+  Hemat waktu = -136.1% | speedup = 0.42x
+  KEPUTUSAN: GAGAL TOLAK H0
+
+Tersimpan di hasil: statistik_deskriptif_mandiri_v1.csv, grafik_mandiri_v1.png

@@ -1,39 +1,29 @@
-# Prosedur Eksperimen Benchmark Hashing (v2)
+# Prosedur Analisis dan Replikasi (Topik 07)
 
-## 1. Tujuan
-Membandingkan waktu eksekusi dan throughput hashing SHA-256, BLAKE2b, dan MD5 pada berkas biner 100 MB (n = 30 per algoritma).
+## 1. Sumber data dan batasannya
+- Data analisis: dataset Topik 07 dari dosen (`dataset/data_diberikan.xlsx`), n = 30 per algoritma, berkas 100 MB, satuan ms.
+- Tidak diketahui: perangkat/CPU, sistem operasi, versi pustaka, dan kontrol noise saat data diambil. Hal ini ditulis sebagai keterbatasan di laporan (Bagian 3 dan 6.3).
 
-## 2. Lingkungan
-- Perangkat: Acer Aspire AL14-52M, Intel Core i5-1334U, RAM 16 GB, Windows 11 Home Single Language (build 26300).
-- Python: [isi versi yang BENAR-BENAR dipakai, lihat spesifikasi_sistem_100MB.txt]; pustaka: hashlib, psutil.
-- Data uji: 100.000.000 byte (100 MB desimal), pseudo-acak dengan seed 2026.
+## 2. Prosedur analisis
+1. Validasi: 30 baris, 3 kolom pengukuran, tanpa nilai kosong atau <= 0.
+2. Statistik deskriptif: mean, median, SD, varians, min, Q1, Q3, max, IQR, skewness, CI 95%, outlier (1,5xIQR), koefisien variasi, lebar CI.
+3. Uji asumsi: Shapiro-Wilk (data dan selisih berpasangan), Levene.
+4. Uji hipotesis (satu arah kiri, alpha = 0,05): paired t-test; pendamping Wilcoxon Signed-Rank dan Welch.
+5. Ukuran efek: Cohen's d_z dan d (SD gabungan), selisih rerata dengan CI 95%, persentase penghematan.
+6. Jalankan: `python scripts/analisis_hashing.py dataset/data_diberikan.xlsx data_diberikan --xlsx --outdir hasil`
 
-## 3. Persiapan sebelum menjalankan (checklist)
-1. Colokkan charger dan pilih mode daya "Best performance".
-2. Tutup aplikasi latar (browser, VirtualBox, VPN, antivirus scan, OneDrive sync).
-3. Biarkan laptop dingin 5 menit; jangan menyentuh laptop selama benchmark.
-4. Jalankan: `python scripts/benchmark_hashing.py`
-5. Periksa PERINGATAN pra-pemeriksaan dan laporan drift di akhir; ulangi bila drift > 5%.
-
-## 4. Kontrol noise yang diterapkan
-| No | Kontrol | Implementasi |
-|---|---|---|
-| 1 | Reproduksibilitas | Seed tetap untuk isi file dan urutan algoritma |
-| 2 | Warm-up | 5 putaran semua algoritma, tidak dicatat |
-| 3 | Bebas I/O | Data dimuat ke RAM sebelum pengukuran |
-| 4 | Garbage collector | `gc.collect()` lalu `gc.disable()` selama pengukuran |
-| 5 | Prioritas proses | HIGH_PRIORITY_CLASS (Windows) / nice (Linux) |
-| 6 | Bias urutan | Urutan acak per run, dicatat di kolom `Urutan` |
-| 7 | Thermal | Jeda 0,5 detik antar run (`--cooldown`) |
-| 8 | Beban latar | Pra-pemeriksaan CPU idle, RAM tersedia, status charger |
-| 9 | Validitas | Digest diverifikasi identik antar run |
-| 10 | Drift | Perbandingan rata-rata paruh awal vs akhir |
-
-## 5. Protokol pengukuran
-Waktu diukur dengan `time.perf_counter_ns()` hanya pada pemanggilan fungsi hash; dikonversi ke ms; throughput = (100 MB) / (waktu dalam detik).
-
-## 6. Keluaran
-`dataset/hasil_benchmark_mandiri_v2.csv` (kolom: Run, *_100MB_ms, *_MB_per_s, File_Size_Bytes, Urutan, Seed) dan `dataset/spesifikasi_sistem_100MB.txt`.
-
-## 7. Batasan
-Hanya waktu hashing data di RAM yang diukur; satu ukuran berkas, satu perangkat, dan noise sistem yang tidak sepenuhnya dapat dihilangkan (VirtualBox adapter, VPN, VBS/HVCI aktif).
+## 3. Protokol replikasi (opsional, tidak dipakai untuk data analisis)
+Untuk mengulang eksperimen di perangkat sendiri: `python scripts/benchmark_hashing.py`
+| Kontrol | Implementasi |
+|---|---|
+| Reproduksibilitas | Seed tetap untuk isi berkas dan urutan algoritma |
+| Warm-up | 5 putaran, tidak dicatat |
+| Bebas I/O | Data dimuat ke RAM sebelum pengukuran |
+| Garbage collector | `gc.collect()` lalu `gc.disable()` |
+| Prioritas proses | HIGH_PRIORITY_CLASS (Windows) / nice (Linux) |
+| Bias urutan | Urutan acak per run, dicatat di kolom `Urutan` |
+| Thermal | Jeda antar run (`--cooldown`) |
+| Beban latar | Pra-pemeriksaan CPU, RAM, charger |
+| Validitas | Digest diverifikasi identik antar run |
+Sebelum menjalankan: colokkan charger, mode performa tinggi, tutup aplikasi latar.
+Hasil replikasi hanya berlaku untuk perangkat tersebut dan tidak dicampur dengan data analisis.

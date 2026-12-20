@@ -9,6 +9,9 @@ Teknik Informatika, FST UIN Sultan Syarif Kasim Riau - Semester 3, TA 2026-2027
 | Reza | Anggota 2 - Data Management & Descriptive Analyst |
 | Rapli | Anggota 3 - Inferential Statistical Analyst |
 
+## Sumber data
+Analisis memakai **dataset Topik 07 yang diberikan dosen** (`dataset/data_diberikan.xlsx`, sheet `Data_Mentah`, n = 30 per algoritma, berkas 100 MB, satuan ms). Spesifikasi mesin pembuat dataset tidak diketahui; laporan tidak mengklaim lingkungan uji untuk data ini.
+
 ## Hipotesis
 - H0: mu_BLAKE2b >= mu_SHA256
 - H1: mu_BLAKE2b < mu_SHA256 (uji satu arah kiri), alpha = 0,05
@@ -16,28 +19,30 @@ Teknik Informatika, FST UIN Sultan Syarif Kasim Riau - Semester 3, TA 2026-2027
 
 ## Struktur folder
 ```
-dataset/        data mentah (.xlsx/.csv), hasil benchmark mandiri, spesifikasi sistem
-scripts/        benchmark_hashing.py (pengukuran) dan analisis_hashing.py (statistik + grafik)
-hasil/          tabel statistik deskriptif, grafik, dan log hasil uji
-dokumentasi/    prosedur eksperimen, spesifikasi perangkat (disensor), panduan UAS
-laporan/        laporan akhir
+dataset/        data mentah yang diberikan (.xlsx dan .csv)
+scripts/        analisis_hashing.py (statistik + grafik); benchmark_hashing.py (protokol replikasi opsional)
+hasil/          statistik deskriptif, grafik, log hasil uji
+dokumentasi/    prosedur eksperimen/analisis dan panduan UAS
+kontribusi/     berkas kerja per anggota
+laporan/        laporan akhir (PDF/Word)
 ```
 
-## Cara menjalankan
+## Cara menjalankan analisis
 ```bash
 pip install -r requirements.txt
-
-# 1) Benchmark mandiri (colokkan charger, mode performa tinggi, tutup aplikasi latar)
-python scripts/benchmark_hashing.py                 # -> dataset/hasil_benchmark_mandiri_v2.csv
-
-# 2) Analisis statistik
 python scripts/analisis_hashing.py dataset/data_diberikan.xlsx data_diberikan --xlsx --outdir hasil
-python scripts/analisis_hashing.py dataset/hasil_benchmark_mandiri_v2.csv mandiri_v2 --outdir hasil
 ```
-Berkas uji `dataset/file_uji_100MB.bin` dibuat otomatis (seed 2026) dan tidak disimpan di Git.
 
-## Ringkasan hasil (data diberikan, n = 30)
-SHA-256 219,51 ms | BLAKE2b 132,71 ms | MD5 164,29 ms.
-Paired t: t(29) = -42,35; p = 6,2e-28 -> **Tolak H0**; hemat 39,5%; Cohen's d_z = -7,73.
-Benchmark mandiri v1 (i5-1334U) menunjukkan arah berlawanan (SHA-256 lebih cepat) -
-lihat laporan Bagian 6.3.
+## Ringkasan hasil (n = 30)
+| | SHA-256 | BLAKE2b | MD5 |
+|---|---|---|---|
+| Mean (ms) | 219,51 | 132,71 | 164,29 |
+| SD (ms) | 9,13 | 5,72 | 4,31 |
+| Lebar CI 95% (ms) | 6,82 | 4,27 | 3,22 |
+
+Paired t-test (H1: BLAKE2b < SHA-256): t(29) = -42,35; p = 6,2e-28 -> **Tolak H0**.
+Wilcoxon p = 9,3e-10 dan Welch p = 2,9e-41 (keputusan sama). Hemat waktu 39,5%; Cohen's d_z = -7,73.
+
+## Replikasi di perangkat sendiri (opsional)
+`scripts/benchmark_hashing.py` adalah rancangan protokol (warm-up, GC nonaktif, seed tetap, urutan acak dicatat).
+Skrip ini tidak dipakai untuk data analisis laporan. Hasil benchmark hashing bergantung pada perangkat keras dan pustaka.

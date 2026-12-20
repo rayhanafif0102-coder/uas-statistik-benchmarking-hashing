@@ -5,7 +5,7 @@ Pemakaian (dari folder utama proyek):
   python scripts/analisis_hashing.py <file_data> <label> [--xlsx] [--outdir hasil]
   contoh :
     python scripts/analisis_hashing.py dataset/data_diberikan.xlsx data_diberikan --xlsx --outdir hasil
-    python scripts/analisis_hashing.py dataset/hasil_benchmark_mandiri_v2.csv mandiri_v2 --outdir hasil
+    python scripts/analisis_hashing.py dataset/hasil_replikasi.csv replikasi --outdir hasil
 """
 import sys
 import numpy as np, pandas as pd

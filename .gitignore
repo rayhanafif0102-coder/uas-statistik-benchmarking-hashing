@@ -1,6 +1,4 @@
-# Data uji besar: buat ulang dengan skrip (seed tetap)
+# Berkas uji besar: dibuat ulang oleh skrip replikasi (seed tetap)
 dataset/*.bin
-.github/modernize/
 __pycache__/
-# Data pribadi
-dokumentasi/spesifikasi_perangkat_asli.txt
+.github/modernize/

@@ -56,7 +56,7 @@ def parse_args():
     p.add_argument("--warmup", type=int, default=5, help="putaran warm-up (tidak dicatat)")
     p.add_argument("--cooldown", type=float, default=0.5, help="jeda antar run (detik)")
     p.add_argument("--seed", type=int, default=2026, help="seed data uji & urutan acak")
-    p.add_argument("--output", default="hasil_benchmark_mandiri_v2.csv", help="nama CSV hasil")
+    p.add_argument("--output", default="hasil_replikasi.csv", help="nama CSV hasil")
     return p.parse_args()
 
 

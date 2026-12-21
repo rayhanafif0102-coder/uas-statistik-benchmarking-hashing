@@ -1,0 +1,21 @@
+SPESIFIKASI SISTEM BENCHMARK HASHING (v2)
+Tanggal eksperimen : 2026-12-21T06:24:08
+Sistem operasi     : Windows-11-10.0.26300-SP0
+Arsitektur         : AMD64
+CPU                : 13th Gen Intel(R) Core(TM) i5-1334U
+Core fisik/logis   : None/None
+RAM total/tersedia : None GB / None GB
+Beban CPU awal     : None %
+Charger tercolok   : None
+Versi Python       : 3.13.5
+OpenSSL            : OpenSSL 3.0.16 11 Feb 2025
+Ukuran data uji    : 100,000,000 byte (100 MB desimal)
+SHA-256 file uji   : cc0f7db11262ebd227e3caf808c0085ebd8ef795d04fe23420005d7bde66c414
+Seed               : 2026
+Warm-up / Run      : 5 / 30
+Cooldown antar run : 0.5 detik
+Prioritas proses   : HIGH_PRIORITY_CLASS
+GC                 : dinonaktifkan selama pengukuran
+Metode             : data dimuat ke RAM; hanya waktu hashing diukur (perf_counter_ns)
+PERINGATAN SAAT PRA-PEMERIKSAAN:
+  - psutil belum terpasang: beban CPU/RAM/baterai tidak diperiksa (pip install psutil).

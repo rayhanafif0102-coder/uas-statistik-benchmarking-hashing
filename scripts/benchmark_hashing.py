@@ -1,23 +1,3 @@
-"""
-Benchmark kecepatan hashing: SHA-256 vs BLAKE2b vs MD5  (Topik 07, PIF251314)
-Versi 2 - dengan kontrol noise lengkap.
-
-Kontrol noise yang diterapkan:
-  1. Seed tetap  -> isi file uji dan urutan acak algoritma dapat direproduksi.
-  2. Warm-up N putaran (semua algoritma) sebelum pencatatan, tidak ikut data.
-  3. Data dimuat ke RAM; hanya waktu hashing yang diukur (tanpa I/O disk).
-  4. gc.collect() lalu gc.disable() selama pengukuran.
-  5. Prioritas proses dinaikkan (Windows: HIGH, Linux: nice) bila diizinkan.
-  6. Urutan algoritma diacak tiap run (seed tetap) dan DICATAT di CSV.
-  7. Jeda pendinginan antar run (--cooldown) untuk mengurangi thermal throttling.
-  8. Pemeriksaan awal: beban CPU idle, RAM tersedia, status charger.
-  9. Verifikasi digest identik antar run (memastikan hashing benar-benar dikerjakan).
- 10. Pemeriksaan drift (rata-rata paruh awal vs paruh akhir) di akhir.
-
-Contoh:
-  python scripts/benchmark_hashing.py
-  python scripts/benchmark_hashing.py --size-mb 50 --output hasil_benchmark_50MB.csv
-"""
 import argparse
 import csv
 import gc

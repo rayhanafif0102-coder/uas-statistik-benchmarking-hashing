@@ -1,0 +1,44 @@
+== STATISTIK SELISIH BERPASANGAN d = BLAKE2b - SHA256 (ms)
+mean=-86.799 sd=11.226 se=2.050 median=-87.400 min=-109.97 max=-56.29 Q1=-94.17 Q3=-82.01 IQR=12.16
+skewness=0.662 excess_kurtosis=1.017
+outlier selisih (Run, nilai): [(16, -56.29)]
+jumlah selisih negatif: 30 dari 30
+
+== ASUMSI
+Shapiro-Wilk SHA-256: W=0.9651 p=0.4149
+Shapiro-Wilk BLAKE2b: W=0.9235 p=0.0330
+Shapiro-Wilk MD5: W=0.9681 p=0.4895
+Shapiro-Wilk selisih: W=0.9679 p=0.4824
+D'Agostino-Pearson selisih: p=0.1319
+Levene SHA vs BLAKE2b (median): p=0.0897; (mean): p=0.0835
+Levene tiga algoritma (median): p=0.0125
+SHA-256: lag-1 autokorelasi=-0.124 Durbin-Watson=2.243 tren Spearman rho=0.269 p=0.1507
+BLAKE2b: lag-1 autokorelasi=-0.194 Durbin-Watson=2.322 tren Spearman rho=0.065 p=0.7339
+MD5: lag-1 autokorelasi=0.020 Durbin-Watson=1.938 tren Spearman rho=0.032 p=0.8656
+selisih: lag-1 autokorelasi=-0.019 Durbin-Watson=2.007 tren Spearman rho=-0.088 p=0.6443
+Korelasi SHA-256 vs BLAKE2b antar run: r=-0.097 p=0.6113
+
+== UJI KETAHANAN (H1: BLAKE2b < SHA-256)
+paired t: t(29)=-42.350 p=6.225e-28 batas atas CI satu arah 95%=-83.32
+paired t dua arah (informasi): p=1.245e-27; Wilcoxon dua arah: p=1.863e-09
+Wilcoxon: W=0.0 p=9.313e-10 rank-biserial r=1.000
+Sign-flip eksak: p = 1/2^30 = 9.313e-10 (semua selisih negatif); simulasi 20000: 0.00000
+Bootstrap CI 95% selisih rerata (10000x): [-90.67; -82.82]
+d_z=-7.732 (CI aproksimasi 95% [-9.72; -5.74]) g_z=-7.530
+CI 95% selisih (ms): [-90.99; -82.61]; dalam % rerata SHA-256: [37.6%; 41.5%]
+
+== SENSITIVITAS DAYA (paired t satu arah, n=30, alpha=0,05)
+d_z=-0.3: daya=0.484
+d_z=-0.5: daya=0.848
+d_z=-0.8: daya=0.996
+
+== PERBANDINGAN TIGA ALGORITMA (eksploratif, dua arah, Bonferroni alpha'=0,05/3)
+Friedman: chi2(2)=60.00 p=9.358e-14
+BLAKE2b vs SHA-256: selisih=-86.80 ms t=-42.35 p=1.25e-27 Wilcoxon p=1.86e-09 d_z=-7.73 SW selisih p=0.482
+MD5 vs SHA-256: selisih=-55.22 ms t=-28.56 p=8.79e-23 Wilcoxon p=1.86e-09 d_z=-5.21 SW selisih p=0.366
+BLAKE2b vs MD5: selisih=-31.58 ms t=-24.56 p=5.89e-21 Wilcoxon p=1.86e-09 d_z=-4.48 SW selisih p=0.606
+
+== THROUGHPUT (100 MB / rerata waktu)
+SHA-256: 455.6 MB/s; waktu 1 TB (10^6 MB) = 36.6 menit
+BLAKE2b: 753.5 MB/s; waktu 1 TB (10^6 MB) = 22.1 menit
+MD5: 608.7 MB/s; waktu 1 TB (10^6 MB) = 27.4 menit

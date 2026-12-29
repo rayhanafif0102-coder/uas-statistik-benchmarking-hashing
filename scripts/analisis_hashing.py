@@ -13,6 +13,11 @@ from scipy import stats
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+"""sys, numpy, pandas: sys untuk menangkap argumen dari terminal (sys.argv); numpy dan pandas untuk mengolah tabel angka serta perhitungan matriks/vektor.
+
+from scipy import stats: Library utama untuk seluruh uji statistik (Shapiro-Wilk, Levene, Paired t-test, Wilcoxon, Welch).
+
+matplotlib.use("Agg"): Backend non-interaktif agar grafik langsung disimpan ke file PNG tanpa memunculkan jendela pop-up (aman dijalankan di server/terminal tanpa layar GUI)."""
 
 ALPHA, SIZE_MB = 0.05, 100.0
 
@@ -21,7 +26,7 @@ path, label = sys.argv[1], sys.argv[2]
 OUTDIR = Path(sys.argv[sys.argv.index("--outdir") + 1]) if "--outdir" in sys.argv else Path(".")
 OUTDIR.mkdir(parents=True, exist_ok=True)
 df = (pd.read_excel(path, sheet_name="Data_Mentah") if "--xlsx" in sys.argv else pd.read_csv(path))
-
+# 1. Membaca sheet Data_Mentah dari file Excel dosen
 # Deteksi nama kolom otomatis (mis. SHA256_100MB_ms atau SHA256_50MB_ms)
 import re
 def _find(prefix):

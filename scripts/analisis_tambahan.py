@@ -16,7 +16,8 @@ print("== STATISTIK SELISIH BERPASANGAN d = BLAKE2b - SHA256 (ms)")
 q1, q3 = d.quantile([.25, .75]); iqr = q3 - q1
 out = d[(d < q1 - 1.5 * iqr) | (d > q3 + 1.5 * iqr)]
 print(f"mean={d.mean():.3f} sd={d.std():.3f} se={d.std()/np.sqrt(n):.3f} median={d.median():.3f} "
-      f"min={d.min():.2f} max={d.max():.2f} Q1={q1:.2f} Q3={q3:.2f} IQR={iqr:.2f}")
+    """_summary_
+    """      f"min={d.min():.2f} max={d.max():.2f} Q1={q1:.2f} Q3={q3:.2f} IQR={iqr:.2f}")
 print(f"skewness={stats.skew(d, bias=False):.3f} excess_kurtosis={stats.kurtosis(d, bias=False):.3f}")
 print("outlier selisih (Run, nilai):", [(int(df.Run[i]), round(v, 2)) for i, v in out.items()])
 print("jumlah selisih negatif:", int((d < 0).sum()), "dari", n)
